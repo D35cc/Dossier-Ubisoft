@@ -14,14 +14,15 @@ a{color:var(--accent);font-weight:600}
 </head>
 <body><main>
 <p id="msg">Ouverture du document à la page citée…</p>
-<p><a id="lnk" href="./">Ouvrir le document</a> · <a href="./">Liste des sources</a></p>
+<p><a id="lnk" href="./">Ouvrir le document</a> · <a id="raw" href="./">PDF brut</a> · <a href="./">Liste des sources</a></p>
 </main>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), f=q.get('f')||'', p=parseInt(q.get('p')||'',10);
   if(!/^[A-Za-z0-9_.-]+\.pdf$/.test(f)){document.getElementById('msg').textContent='Document introuvable.';return;}
-  var url='sources/'+f+(p>0?'#page='+p:'');
+  var url='pdfjs/web/viewer.html?file='+encodeURIComponent('../../sources/'+f)+(p>0?'#page='+p:'');
   document.getElementById('lnk').href=url;
+  document.getElementById('raw').href='sources/'+f+(p>0?'#page='+p:'');
   if(p>0) document.getElementById('msg').textContent='Ouverture du document à la page '+p+' du PDF…';
   location.replace(url);
 })();
